@@ -37,8 +37,16 @@ const author = {
   "@type": "Person",
   "@id": "https://armstr.ng/#person",
   name: authorName,
+  alternateName: ["colinarms", "seeARMS"],
+  jobTitle: "Founder & CEO",
   url: "https://armstr.ng/",
   disambiguatingDescription: "Founder and CEO of Paragraph (paragraph.com), a software engineer and entrepreneur in the San Francisco Bay Area who previously worked at Google and Coinbase.",
+  worksFor: {
+    "@type": "Organization",
+    "@id": "https://paragraph.com/#organization",
+    name: "Paragraph",
+    url: "https://paragraph.com/",
+  },
   sameAs: [xUrl, "https://github.com/seeARMS", "https://linkedin.com/in/colinarms"],
 };
 const structuredData = JSON.stringify({
@@ -51,10 +59,22 @@ const structuredData = JSON.stringify({
       url: pageUrl,
       description,
       inLanguage: "en-US",
+      about: { "@id": `${siteUrl}/#app` },
       publisher: { "@id": author["@id"] },
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: { "@id": `${siteUrl}/#app` },
+      author: { "@id": author["@id"] },
+    },
+    {
+      "@type": ["SoftwareApplication", "SoftwareSourceCode"],
       "@id": `${siteUrl}/#app`,
       name: siteName,
       url: pageUrl,
@@ -64,6 +84,8 @@ const structuredData = JSON.stringify({
       applicationCategory: "DeveloperApplication",
       applicationSubCategory: "Command-line interface",
       operatingSystem: "macOS, Linux, Windows",
+      programmingLanguage: "TypeScript",
+      codeRepository: repoUrl,
       softwareVersion: cliPackage.version,
       downloadUrl: npmUrl,
       installUrl: npmUrl,
@@ -79,8 +101,10 @@ const structuredData = JSON.stringify({
         `${siteUrl}/screenshots/screenshot-1.jpg`,
         `${siteUrl}/screenshots/screenshot-3.jpg`,
       ],
-      author,
+      author: { "@id": author["@id"] },
       creator: { "@id": author["@id"] },
+      maintainer: { "@id": author["@id"] },
+      publisher: { "@id": author["@id"] },
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       keywords: "Codex, Claude, Gemini, AI coding CLI, developer tools, multi-agent CLI",
@@ -93,6 +117,7 @@ const structuredData = JSON.stringify({
       ],
       sameAs: [repoUrl, npmUrl],
     },
+    author,
   ],
 });
 ---
@@ -113,6 +138,7 @@ const structuredData = JSON.stringify({
     <meta name="application-name" content={siteName} />
     <meta name="apple-mobile-web-app-title" content={siteName} />
     <meta name="author" content={authorName} />
+    <link rel="author" href="https://armstr.ng/" />
     <meta name="creator" content={authorName} />
     <meta name="publisher" content={authorName} />
     <meta name="robots" content={robotsContent} />
@@ -621,10 +647,10 @@ const structuredData = JSON.stringify({
 
     <footer class="pb-12 pt-8 border-t border-zinc-200 transition-colors dark:border-zinc-800">
       <div class="stagger-fade-group max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400" style="--stagger-fade-base-delay: 620ms;">
-        <span>&copy; 2026 <a href="https://armstr.ng" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">Colin Armstrong</a></span>
+        <span>&copy; 2026 <a href="https://armstr.ng" target="_blank" rel="me noopener" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">Colin Armstrong</a></span>
         <div class="flex items-center gap-6">
-          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
-          <a href={xUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">@colinarms</a>
+          <a href={repoUrl} target="_blank" rel="noopener" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
+          <a href={xUrl} target="_blank" rel="me noopener" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">@colinarms</a>
         </div>
       </div>
     </footer>
