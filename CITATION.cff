@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you reference Council in an article, video, or project, please cite it using this metadata."
+title: "Council"
+abstract: "Open-source CLI that runs Codex, Claude, and Gemini in parallel on the same prompt, synthesizes one answer, and highlights disagreements."
+authors:
+  - family-names: "Armstrong"
+    given-names: "Colin"
+    alias: "seeARMS"
+    affiliation: "Paragraph"
+    email: "colin@armstr.ng"
+    website: "https://armstr.ng"
+url: "https://council.armstr.ng"
+repository-code: "https://github.com/seeARMS/council"
+license: "MIT"
+keywords:
+  - ai
+  - cli
+  - codex
+  - claude
+  - gemini
+  - multi-agent

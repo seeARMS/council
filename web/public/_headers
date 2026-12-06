@@ -1,4 +1,6 @@
 # Static .txt files are served as text/plain with no charset, so a client
-# going by the header alone may read UTF-8 punctuation as Latin-1.
+# going by the header alone may read UTF-8 punctuation as Latin-1. Keep it
+# out of search results while still letting agents fetch it.
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
